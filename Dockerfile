@@ -1,16 +1,16 @@
 FROM ubuntu:24.04 AS build
 
 # https://github.com/skeeto/aas-sign/releases
-ARG AAS_SIGN_VERSION=v1.1.0
-ARG AAS_SIGN_SHA256=33797c3866c0f61ddde1ec60951b43c77da6edd1376c0969fcb8f18a11bc2a87
+ARG AAS_SIGN_VERSION=1.2.1
+ARG AAS_SIGN_SHA256=05933fe256c912d3e92d61062ec86b69dd793457e95588288855444fcd18b23b
 
 # https://github.com/nlohmann/json/releases
 ARG JSON_VERSION=v3.12.0
 ARG JSON_SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
 
 # https://github.com/Mbed-TLS/mbedtls/releases
-ARG MBEDTLS_VERSION=mbedtls-3.6.6
-ARG MBEDTLS_SHA256=8fb65fae8dcae5840f793c0a334860a411f884cc537ea290ce1c52bb64ca007a
+ARG MBEDTLS_VERSION=mbedtls-3.6.8
+ARG MBEDTLS_SHA256=bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b
 
 ARG SOURCE_DATE_EPOCH=1777817234
 
@@ -36,7 +36,7 @@ RUN apt-get update \
 
 RUN set -eux; \
     curl -L --fail --silent --show-error \
-      "https://github.com/skeeto/aas-sign/archive/refs/tags/${AAS_SIGN_VERSION}.tar.gz" \
+      "https://github.com/skeeto/aas-sign/releases/download/v${AAS_SIGN_VERSION}/aas-sign-${AAS_SIGN_VERSION}.tar.gz" \
       -o aas-sign.tar.gz; \
     echo "${AAS_SIGN_SHA256}  aas-sign.tar.gz" | sha256sum -c -; \
     mkdir src; \
