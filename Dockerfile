@@ -1,4 +1,4 @@
-FROM ubuntu:24.04 AS build
+FROM ubuntu:26.04 AS build
 
 # https://github.com/skeeto/aas-sign/releases
 ARG AAS_SIGN_VERSION=1.2.1
